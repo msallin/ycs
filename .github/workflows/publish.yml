@@ -1,0 +1,59 @@
+name: Publish to NuGet
+
+# Pushing a tag v<version> (v0.1.0, v0.2.0-preview.1) tests, packs and pushes Ycs <version> to nuget.org and creates a
+# GitHub release with the packages. nuget.org trusts this workflow through a trusted publishing policy (OIDC): no API
+# key is stored; the secret NUGET_USER holds the nuget.org account name that owns the policy.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Version
+        id: version
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          if ! [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "The tag $GITHUB_REF_NAME is not v<semver>" >&2; exit 1
+          fi
+          echo "value=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Test
+        run: dotnet test tests/Ycs.Tests -c Release --filter "TestCategory!=Slow"
+
+      - name: Pack
+        run: dotnet pack src/Ycs -c Release -o out/pack -p:Version=${{ steps.version.outputs.value }}
+
+      - name: NuGet login
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push
+        run: >
+          dotnet nuget push "out/pack/*.nupkg"
+          --source https://api.nuget.org/v3/index.json
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
+          --skip-duplicate
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=""; case "${{ steps.version.outputs.value }}" in *-*) pre="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" out/pack/* --generate-notes $pre

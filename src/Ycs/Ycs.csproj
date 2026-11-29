@@ -11,15 +11,27 @@
     <WarningsAsErrors>$(WarningsAsErrors);CS8073</WarningsAsErrors>
     <!-- Native AOT and trimming are requirements: any trim, AOT or single-file analyzer warning fails the build. -->
     <WarningsAsErrors>$(WarningsAsErrors);IL2026;IL2046;IL2050;IL2055;IL2057;IL2058;IL2059;IL2060;IL2062;IL2063;IL2065;IL2067;IL2068;IL2069;IL2070;IL2072;IL2073;IL2075;IL2077;IL2080;IL2087;IL2088;IL2089;IL2090;IL2091;IL2092;IL2093;IL2094;IL2095;IL2096;IL2097;IL2098;IL2099;IL2103;IL2106;IL2111;IL2114;IL2115;IL3000;IL3001;IL3002;IL3050;IL3051;IL3056</WarningsAsErrors>
-    <Version>0.0.1</Version>
-    <Description>.NET implementation of the Yjs CRDT framework.</Description>
-    <Copyright>Copyright (c) 2021</Copyright>
-    <PackageProjectUrl>https://github.com/yjs/ycs/</PackageProjectUrl>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
-    <RepositoryUrl>https://github.com/yjs/ycs/</RepositoryUrl>
-    <PackageTags>Yjs, Ycs, CRDT, offline, shared editing, concurrency, collaboration</PackageTags>
-    <AssemblyVersion>0.0.1.0</AssemblyVersion>
-    <Authors>Aleksey Kabanov</Authors>
+    <!-- The release workflow sets Version from the tag v<version>. -->
+    <Version>0.0.1-dev</Version>
+    <PackageId>Ycs</PackageId>
+    <Description>A .NET implementation of the Yjs CRDT: shared text, maps, arrays and XML that exchange the same bytes as Yjs. Pure C#, Native AOT and WebAssembly ready.</Description>
+    <Authors>Aleksey Kabanov, Marc Sallin</Authors>
+    <Copyright>Copyright (c) 2020 Yjs</Copyright>
+    <PackageProjectUrl>https://github.com/msallin/ycs</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/msallin/ycs</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>yjs;crdt;collaboration;shared-editing;offline;sync</PackageTags>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Not every public member has XML docs yet; a broken cref or param name still fails the build. -->
+    <NoWarn>$(NoWarn);CS1591;CS1573;CS0419</NoWarn>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
@@ -34,6 +46,7 @@
 
   <ItemGroup>
     <None Include="..\..\LICENSE" Pack="true" PackagePath="" />
+    <None Include="README.md" Pack="true" PackagePath="" />
   </ItemGroup>
 
 </Project>

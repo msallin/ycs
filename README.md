@@ -38,10 +38,10 @@ Console.WriteLine(bob.GetText("content"));   // Hello, world
 
 ## Use it
 
-Ycs needs the .NET 11 SDK. Clone the repository (or add it as a git submodule) and reference the project:
+Ycs targets .NET 11. Install the package from [NuGet](https://www.nuget.org/packages/Ycs):
 
-```xml
-<ProjectReference Include="path/to/ycs/src/Ycs/Ycs.csproj" />
+```bash
+dotnet add package Ycs --prerelease
 ```
 
 ## Documentation
@@ -55,6 +55,7 @@ Ycs needs the .NET 11 SDK. Clone the repository (or add it as a git submodule) a
 For contributors:
 
 - [Testing](docs/testing.md): what each test project guards, how to run it, and the `YCS_*` switches.
+- [Releasing](docs/releasing.md): tags, the NuGet workflow, the one-time nuget.org setup.
 - [Item layout](docs/design-item-layout.md): how the store holds items (slots in a slab linked by handles, characters and values in arenas, updates decoded into staging tables).
 - Walkthroughs of the code against the Yjs source: [core](docs/walkthrough-core.md),
   [shared types and events](docs/walkthrough-types.md),

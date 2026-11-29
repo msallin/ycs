@@ -2,11 +2,10 @@
 
 ## Install
 
-Ycs is not on NuGet. It targets .NET 11, so it needs the .NET 11 SDK. Clone the repository (or add it as a git
-submodule) and reference the project:
+Ycs is on [NuGet](https://www.nuget.org/packages/Ycs) and targets .NET 11:
 
-```xml
-<ProjectReference Include="path/to/ycs/src/Ycs/Ycs.csproj" />
+```bash
+dotnet add package Ycs --prerelease
 ```
 
 Ycs has no dependency beyond the .NET runtime. Everything is in the namespace `Ycs`.
