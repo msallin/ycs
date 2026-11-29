@@ -301,7 +301,7 @@ internal static class EncodingUtils
         private long _clock;
         private object?[]? _values;
 
-        /// <param name="seenClients">An empty set to find a client listed twice; one is created when needed if null.</param>
+        /// <param name="clients">An empty set to find a client listed twice; one is created when needed if null.</param>
         /// <param name="staging">
         /// An empty table that takes the structs read: one client range per section, one staged struct per struct.
         /// The cursor only appends; the table's owner resets it.

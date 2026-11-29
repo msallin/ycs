@@ -7,7 +7,7 @@ namespace Ycs;
 /// <summary>
 /// Operations on encoded updates that need no document: merging, diffing against a state vector, converting between the
 /// formats, reading the state vector or the clock ranges, decoding and describing (Yjs' <c>src/utils/updates.js</c>).
-/// Every method reads its input once, bounded by <paramref name="limits"/>
+/// Every method reads its input once, bounded by its <c>limits</c>
 /// (<see cref="UpdateLimits.Default"/> when null; <see cref="UpdateLimits.MaxStructsPerUpdate"/> bounds each input), and
 /// throws <see cref="YUpdateException"/> for input that is malformed or beyond a limit. The input is read in place and
 /// nothing keeps it after the call. A form that takes an <see cref="IBufferWriter{T}"/> writes it only after the whole input

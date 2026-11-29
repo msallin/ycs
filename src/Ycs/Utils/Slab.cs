@@ -227,7 +227,7 @@ internal sealed partial class Slab
     /// Debug only: the slot at <paramref name="handle"/> is still the one a reference made with
     /// <paramref name="generation"/> named. A reference that outlived its struct (merged away, freed, the slot reused)
     /// throws here, not as a wrong answer later; a handle that names no allocated slot throws too. A link read from a
-    /// slot is current by construction when it is made (<see cref="Generation"/>): a link to a slot that was freed and
+    /// slot is current by construction when it is made (<c>Generation</c>): a link to a slot that was freed and
     /// reused is for the store's checks to find.
     /// </summary>
 #pragma warning disable CA1822 // Instance data in Debug.

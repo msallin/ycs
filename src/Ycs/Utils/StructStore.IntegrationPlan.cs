@@ -16,7 +16,7 @@ internal sealed partial class StructStore
         /// <summary>The table index after the client's last struct; the range is empty when <see cref="Next"/> reaches it.</summary>
         public int End;
 
-        /// <summary>Whether the client's structs went to <see cref="Rest"/>; the range is then empty.</summary>
+        /// <summary>Whether the client's structs went to <see cref="IntegrationPlan.Rest"/>; the range is then empty.</summary>
         public bool SetAside;
     }
 

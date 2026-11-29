@@ -10,8 +10,8 @@ namespace Ycs;
 /// <br/>
 /// Snapshots are only meaningful against a document created with <c>GarbageCollection = false</c>
 /// (<see cref="YDocOptions.GarbageCollection"/>) - a garbage-collected document may already have thrown away the
-/// content of deleted items a snapshot would need to restore. <see cref="RestoreDocument"/> and
-/// <see cref="YDocSnapshotExtensions.CreateDocFromSnapshot"/> both enforce this the same way Yjs
+/// content of deleted items a snapshot would need to restore. <see cref="YDoc.CreateDocFromSnapshot"/>
+/// enforces this the same way Yjs
 /// does, by throwing if <c>originDoc.GarbageCollection</c> is <c>true</c>.
 /// </summary>
 public sealed partial class Snapshot : IEquatable<Snapshot>

@@ -295,9 +295,6 @@ public abstract partial class YArrayBase : YType
         }
     }
 
-    /// <summary>
-    /// Appends after the last item, deleted ones included (Yjs' <c>typeListPushGenerics</c>): the new
-    /// item has no right origin, unlike an insert at <see cref="YType.Length"/>.
     // One instance can be integrated once: a batch naming it twice is refused before any of it is inserted.
     private static void CheckOnceInBatch(object nested, ref object? first, ref HashSet<object>? seen)
     {
@@ -314,6 +311,9 @@ public abstract partial class YArrayBase : YType
         }
     }
 
+    /// <summary>
+    /// Appends after the last item, deleted ones included (Yjs' <c>typeListPushGenerics</c>): the new
+    /// item has no right origin, unlike an insert at <see cref="YType.Length"/>.
     /// </summary>
     private protected void PushGenerics(Transaction transaction, ICollection<object?> content)
     {

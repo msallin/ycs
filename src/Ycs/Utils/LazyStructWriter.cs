@@ -16,7 +16,7 @@ namespace Ycs;
 /// new client, stashing the bytes written so far as a fragment, then re-assembling
 /// '# clients, then (count, fragment) per client' once everything is known
 /// (<see cref="Finish"/>). Here the fragments stay where they were written, in
-/// <see cref="IUpdateEncoder.RestWriter"/>, and only their ends are recorded; <see cref="Finish"/>
+/// <see cref="IDSEncoder.RestWriter"/>, and only their ends are recorded; <see cref="Finish"/>
 /// moves them behind the counts through one pooled copy.
 /// </summary>
 internal sealed class LazyStructWriter
@@ -38,7 +38,7 @@ internal sealed class LazyStructWriter
 
     /// <summary>
     /// One entry per client written so far: how many structs, and where the bytes that client's
-    /// structs wrote to <see cref="IUpdateEncoder.RestWriter"/> end (they start where the previous
+    /// structs wrote to <see cref="IDSEncoder.RestWriter"/> end (they start where the previous
     /// entry's end; they are everything past the struct-count, i.e. the start clock plus any inline
     /// content bytes).
     /// </summary>

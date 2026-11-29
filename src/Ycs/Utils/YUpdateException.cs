@@ -28,7 +28,7 @@ public sealed class YUpdateException : FormatException
     /// True when the update's own structs were cut short: <see cref="UpdateLimits.MaxIntegrationSteps"/> ran out while
     /// it was integrated (the only limit not checked before the document changes), or the update let waiting structs
     /// integrate whose plan failed a check, and structs of the update waited for them. The structs integrated before
-    /// stay in the document, observers and <see cref="YDoc.Update"/> see them, and the rest of the update and its
+    /// stay in the document, observers and <see cref="YDoc.Updated"/> see them, and the rest of the update and its
     /// deletions are dropped. What stays is a causally complete part of the update, as if the peer had sent less,
     /// so the document stays valid and converges with any peer that has the same. False when the update stood whole,
     /// whatever else happened (waiting structs of others dropped: <see cref="YDoc.PendingDropped"/>).

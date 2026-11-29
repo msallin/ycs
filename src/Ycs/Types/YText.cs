@@ -44,7 +44,7 @@ public sealed partial class YTextEvent : YEvent
     public bool ChildListChanged => _subs.Contains(null);
 
     /// <summary>
-    /// Yjs' <c>YTextEvent#changes</c>: the <see cref="Keys"/> and the text <see cref="Delta"/>; no
+    /// Yjs' <c>YTextEvent#changes</c>: the <see cref="YEvent.Keys"/> and the text <see cref="Delta"/>; no
     /// added or deleted items.
     /// </summary>
     public override YChanges Changes => _changes ??= new YChanges(new HashSet<ItemView>(), new HashSet<ItemView>(), Delta, Keys);
@@ -1340,7 +1340,7 @@ public partial class YText : YArrayBase
         return attributes;
     }
 
-    /// <summary>Applies <paramref name="format"/> to <paramref name="attributes"/>, which is created when a value is set.</summary>
+    /// <summary>Sets <paramref name="key"/> to <paramref name="value"/> in <paramref name="attributes"/>, which is created when a value is set.</summary>
     private static void UpdateCurrentAttributes(ref OrderedDictionary<string, object?>? attributes, string key, object? value)
     {
         if (value == null)
