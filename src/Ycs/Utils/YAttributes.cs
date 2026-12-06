@@ -175,11 +175,11 @@ public sealed class YAttributes : IReadOnlyDictionary<string, YValue>, IEquatabl
 
     public override int GetHashCode()
     {
-        // A sum of the entries' hashes, so the order does not matter.
+        // A sum of the entries' hashes modulo 2^32, so the order does not matter.
         var hash = 0;
         for (var i = 0; i < _count; i++)
         {
-            hash += HashCode.Combine(string.GetHashCode(_entries[i].Key, StringComparison.Ordinal), _entries[i].Value);
+            hash = unchecked(hash + HashCode.Combine(string.GetHashCode(_entries[i].Key, StringComparison.Ordinal), _entries[i].Value));
         }
 
         return hash;
