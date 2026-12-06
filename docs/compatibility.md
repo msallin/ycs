@@ -58,6 +58,9 @@ as in Yjs.
 - **Throwing handlers.** In Yjs, an exception in a handler such as `update`, `afterTransactionCleanup` or
   `beforeTransaction` leaves the document broken for good. Ycs finishes the cleanup and then rethrows, so the document
   stays usable ([API reference](api.md#exceptions-of-handlers)).
+- **Text indices are checked.** Yjs' `insert` on a text appends for an index beyond the end and inserts at the start for
+  a negative one, and does not refuse a `delete` beyond the end up front; `YText` throws `ArgumentOutOfRangeException` for both, as `YArray`
+  and Yjs' arrays do. Only local calls are checked: updates from peers are applied as Yjs applies them.
 - **The API is .NET-shaped where it helps:** events, `IDisposable` subscriptions, spans and `IBufferWriter<byte>`
   for encoding. [The API reference](api.md) describes the shape.
 

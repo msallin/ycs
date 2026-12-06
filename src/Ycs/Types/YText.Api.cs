@@ -307,21 +307,34 @@ public partial class YText
     /// Inserts <paramref name="text"/> at <paramref name="index"/> with <paramref name="attributes"/> as its formatting
     /// (Yjs' <c>insert(index, text, attributes)</c>); an empty string changes nothing.
     /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// <paramref name="index"/> is not in 0 to <see cref="Length"/>; nothing is inserted. A text that is not in a document
+    /// yet checks when it is inserted into one.
+    /// </exception>
     public void Insert(int index, string text, YAttributes? attributes = null) => Insert(index, text.AsMemory(), attributes);
 
     /// <summary>
     /// Inserts <paramref name="text"/> at <paramref name="index"/> from the caller's memory, with no string in between: the
     /// characters are copied once, into the document. In a text that is not in a document yet the operation keeps its own copy.
     /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// <paramref name="index"/> is not in 0 to <see cref="Length"/>; nothing is inserted. A text that is not in a document
+    /// yet checks when it is inserted into one.
+    /// </exception>
     public void Insert(int index, ReadOnlyMemory<char> text, YAttributes? attributes = null)
     {
+        var doc = Doc;
+        if (doc != null)
+        {
+            CheckInsertIndex(index);
+        }
+
         // As in Yjs, the search marker is only used for inserts without explicit attributes.
         if (text.IsEmpty)
         {
             return;
         }
 
-        var doc = Doc;
         if (doc != null)
         {
             doc.Transact((self: this, index, text, attributes: StoredAttributes(attributes)), static (s, tr) => s.self.InsertInTransaction(tr, s.index, s.text, s.attributes));
@@ -338,11 +351,16 @@ public partial class YText
     /// other value as JSON. It counts one towards <see cref="Length"/>.
     /// </summary>
     /// <exception cref="ArgumentException">The embed is a <see cref="YDoc"/>: a subdocument goes into an array or a map, as a value; nothing was inserted.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// <paramref name="index"/> is not in 0 to <see cref="Length"/>; nothing is inserted. A text that is not in a document
+    /// yet checks when it is inserted into one.
+    /// </exception>
     public void InsertEmbed(int index, YValue embed, YAttributes? attributes = null)
     {
         CheckNotDocument(embed, nameof(embed));
         if (Doc != null)
         {
+            CheckInsertIndex(index);
             Doc.Transact((self: this, index, embed: embed.Stored(), attributes: StoredAttributes(attributes)), static (s, tr) =>
             {
                 var pos = s.self.FindPosition(tr, s.index, useSearchMarker: s.attributes == null);
@@ -352,6 +370,16 @@ public partial class YText
         else
         {
             AddPending(new PendingOperation(PendingKind.InsertEmbed, index, 0, null, embed, attributes ?? YAttributes.Empty));
+        }
+    }
+
+    // Yjs appends at the end for an index beyond it and inserts at the start for a negative one; Ycs refuses both, as
+    // YArray does. Updates from peers do not pass here.
+    private void CheckInsertIndex(int index)
+    {
+        if (unchecked((uint)index > (uint)Length))
+        {
+            throw new ArgumentOutOfRangeException(nameof(index), index, $"The index is not within the text of {Length} positions. Nothing was inserted.");
         }
     }
 
@@ -369,8 +397,21 @@ public partial class YText
     /// <summary>
     /// Deletes <paramref name="length"/> positions from <paramref name="index"/> (Yjs' <c>delete(index, length)</c>).
     /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// The range is not within the text; nothing is removed. A text that is not in a document yet checks when it is
+    /// inserted into one.
+    /// </exception>
     public void Remove(int index, int length)
     {
+        if (Doc != null)
+        {
+            var total = Length;
+            if (index < 0 || length < 0 || index > total - length)
+            {
+                throw new ArgumentOutOfRangeException(nameof(index), index, $"The range of {length} positions from {index} is not within the text of {total} positions. Nothing was removed.");
+            }
+        }
+
         if (length == 0)
         {
             return;

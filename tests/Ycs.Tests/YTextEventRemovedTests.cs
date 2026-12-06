@@ -102,7 +102,6 @@ public class YTextEventRemovedTests
             text.Remove(3, 2);
             text.Insert(5, "BB");
             text.Remove(9, 1);
-            text.Remove(12, 2);
         });
 
         Assert.AreEqual("1,7|True|True", report);

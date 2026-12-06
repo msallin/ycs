@@ -257,7 +257,7 @@ public class YjsTypeParityTests
     {
         var text = new YDoc().GetText("t");
 
-        Assert.ThrowsExactly<System.InvalidOperationException>(() => text.Remove(0, 1));
+        Assert.ThrowsExactly<System.ArgumentOutOfRangeException>(() => text.Remove(0, 1));
     }
 
     [TestMethod]
@@ -269,7 +269,7 @@ public class YjsTypeParityTests
         text.Remove(0, 1);
         text.Insert(0, "a");
 
-        Assert.ThrowsExactly<System.InvalidOperationException>(() => map["t"] = text);
+        Assert.ThrowsExactly<System.ArgumentOutOfRangeException>(() => map["t"] = text);
 
         Assert.AreEqual((0, string.Empty), (map.Count, text.ToString()));
     }

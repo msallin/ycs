@@ -630,6 +630,75 @@ public class YTextTests : YTestBase
         }, users, iterations);
     }
 
+    [TestMethod]
+    [DataRow(-1)]
+    [DataRow(4)]
+    public void Insert_IndexOutsideTheText_ThrowsAndChangesNothing(int index)
+    {
+        var text = new YDoc().GetText("t");
+        text.Insert(0, "abc");
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => text.Insert(index, "x"));
+
+        Assert.AreEqual("abc", text.ToString());
+    }
+
+    [TestMethod]
+    public void InsertEmbed_IndexBeyondTheText_Throws()
+    {
+        var text = new YDoc().GetText("t");
+        text.Insert(0, "abc");
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => text.InsertEmbed(4, 1));
+    }
+
+    [TestMethod]
+    public void Insert_AtTheEnd_Appends()
+    {
+        var text = new YDoc().GetText("t");
+        text.Insert(0, "abc");
+
+        text.Insert(3, "d");
+
+        Assert.AreEqual("abcd", text.ToString());
+    }
+
+    [TestMethod]
+    [DataRow(-1, 1)]
+    [DataRow(2, 2)]
+    [DataRow(0, -1)]
+    [DataRow(4, 0)]
+    public void Remove_RangeOutsideTheText_ThrowsAndChangesNothing(int index, int length)
+    {
+        var text = new YDoc().GetText("t");
+        text.Insert(0, "abc");
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => text.Remove(index, length));
+
+        Assert.AreEqual("abc", text.ToString());
+    }
+
+    [TestMethod]
+    public void Remove_UpToTheEnd_RemovesTheRest()
+    {
+        var text = new YDoc().GetText("t");
+        text.Insert(0, "abc");
+
+        text.Remove(1, 2);
+
+        Assert.AreEqual("a", text.ToString());
+    }
+
+    [TestMethod]
+    public void Insert_NotInADocumentBeyondItsText_ThrowsWhenInserted()
+    {
+        var map = new YDoc().GetMap("m");
+        var text = new YText();
+        text.Insert(1, "x");
+
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => map["t"] = text);
+    }
+
     private static int GetTypeChildren(YType type)
     {
         int result = 0;

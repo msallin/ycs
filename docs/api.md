@@ -151,6 +151,9 @@ unset, `TryGetAttribute(name, out value)` tells that from one set to null, as on
 returns an `IReadOnlyDictionary<string, YValue>`, `SetAttribute`, `RemoveAttribute`) and `Clone`. A text that is not in a document yet reads what was inserted into it
 (`ToString()`, `Length`, `ToDelta()`, its attributes), as a detached array or map does; a shared type among that content reads
 as null until the text is added. Inserting a detached type into a document checks everything it holds first (a shared type that is part of a document already, one that appears twice, a subtree beyond `UpdateLimits.MaxDepth`, an operation of a text that cannot be applied) and throws before anything is inserted. A text cannot embed a `YDoc`: `InsertEmbed` throws `ArgumentException`; a subdocument goes into an array or a map.
+`Insert` and `InsertEmbed` throw `ArgumentOutOfRangeException` for an index outside 0 to `Length`, and `Remove` for a range
+not within the text; nothing changes then (a text not in a document yet throws when it is inserted into one). `Format`
+beyond the end pads the text with newlines, as Yjs does.
 
 Formatting attributes and embeds are `YValue`s. Attributes are a `YAttributes`, a small immutable
 `IReadOnlyDictionary<string, YValue>` that a collection expression builds: `text.Insert(0, "hi", [new("bold", true)])`; one
