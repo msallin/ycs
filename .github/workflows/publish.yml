@@ -1,7 +1,7 @@
 name: Publish to NuGet
 
-# Pushing a tag v<version> (v0.1.0, v0.2.0-preview.1) tests, packs and pushes Ycs <version> to nuget.org and creates a
-# GitHub release with the packages. nuget.org trusts this workflow through a trusted publishing policy (OIDC): no API
+# Pushing a tag v<version> (v0.1.0, v0.2.0-preview.1) tests, packs and pushes Ycs <version> to nuget.org and to this
+# repository owner's GitHub Packages feed, and creates a GitHub release with the packages. nuget.org trusts this workflow through a trusted publishing policy (OIDC): no API
 # key is stored; the secret NUGET_USER holds the nuget.org account name that owns the policy.
 on:
   push:
@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  packages: write
   id-token: write
 
 jobs:
@@ -50,6 +51,14 @@ jobs:
           --source https://api.nuget.org/v3/index.json
           --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
           --skip-duplicate
+
+      - name: Push to GitHub Packages
+        run: >
+          dotnet nuget push "out/pack/*.nupkg"
+          --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
+          --api-key "${{ secrets.GITHUB_TOKEN }}"
+          --skip-duplicate
+          --no-symbols
 
       - name: Release
         env:

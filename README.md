@@ -74,4 +74,5 @@ The other projects (`tests/Ycs.Corpus`, `Ycs.Fuzz`, `Ycs.Properties`, `Ycs.Budge
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). Ycs began as a fork of [yjs/ycs](https://github.com/yjs/ycs) by Aleksey Kabanov and is
+largely rewritten since; it follows [Yjs](https://github.com/yjs/yjs) by Kevin Jahns.
