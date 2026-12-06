@@ -9,16 +9,19 @@ namespace Ycs;
 /// </summary>
 public sealed class YUpdateException : FormatException
 {
+    /// <summary>Creates the exception with a generic message that says the data is malformed.</summary>
     public YUpdateException()
         : base("The encoded Yjs data is malformed.")
     {
     }
 
+    /// <summary>Creates the exception with <paramref name="message"/>, which must not quote the data.</summary>
     public YUpdateException(string message)
         : base(message)
     {
     }
 
+    /// <summary>Creates the exception with <paramref name="message"/> and the exception that caused it.</summary>
     public YUpdateException(string message, Exception innerException)
         : base(message, innerException)
     {

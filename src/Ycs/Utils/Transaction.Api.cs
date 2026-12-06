@@ -53,10 +53,18 @@ public sealed partial class Transaction
         internal set => _local = value;
     }
 
+    /// <summary>The subdocuments this transaction added to the document.</summary>
+    /// <exception cref="InvalidOperationException">The transaction has ended.</exception>
     public IReadOnlySet<YDoc> SubdocsAdded => _ended ? throw EndedException() : (IReadOnlySet<YDoc>?)_subdocsAdded ?? EmptySubdocs;
 
+    /// <summary>The subdocuments this transaction removed from the document.</summary>
+    /// <exception cref="InvalidOperationException">The transaction has ended.</exception>
     public IReadOnlySet<YDoc> SubdocsRemoved => _ended ? throw EndedException() : (IReadOnlySet<YDoc>?)_subdocsRemoved ?? EmptySubdocs;
 
+    /// <summary>
+    /// The subdocuments whose loading this transaction requested (<see cref="YDoc.Load"/>, or auto-load).
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The transaction has ended.</exception>
     public IReadOnlySet<YDoc> SubdocsLoaded => _ended ? throw EndedException() : (IReadOnlySet<YDoc>?)_subdocsLoaded ?? EmptySubdocs;
 
     private static readonly FrozenSet<YDoc> EmptySubdocs = FrozenSet<YDoc>.Empty;

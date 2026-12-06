@@ -2,9 +2,12 @@
 
 namespace Ycs;
 
+/// <summary>What happened to the text a <see cref="YChange"/> describes.</summary>
 public enum YChangeKind
 {
+    /// <summary>The text was added since the previous snapshot.</summary>
     Added,
+    /// <summary>The text was removed since the snapshot.</summary>
     Removed,
 }
 

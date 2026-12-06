@@ -114,6 +114,9 @@ public sealed partial class Snapshot : IEquatable<Snapshot>
         return encoder.ToArray();
     }
 
+    /// <summary>
+    /// Whether both snapshots hold the same state vector and the same delete set (Yjs' <c>equalSnapshots</c>).
+    /// </summary>
     public bool Equals(Snapshot? other)
     {
         if (other is null)
@@ -168,14 +171,18 @@ public sealed partial class Snapshot : IEquatable<Snapshot>
         return true;
     }
 
+    /// <inheritdoc cref="Equals(Snapshot?)"/>
     public override bool Equals(object? obj) => obj is Snapshot other && Equals(other);
 
+    /// <inheritdoc cref="Equals(Snapshot?)"/>
     public static bool operator ==(Snapshot? left, Snapshot? right) => left is null ? right is null : left.Equals(right);
 
+    /// <summary>The negation of <see cref="Equals(Snapshot?)"/>.</summary>
     public static bool operator !=(Snapshot? left, Snapshot? right) => !(left == right);
 
     // Order-independent over the clients, as Equals; order-dependent within a client's ranges.
     // The per-client hashes are summed modulo 2^32 on purpose.
+    /// <inheritdoc/>
     public override int GetHashCode()
     {
         var hash = 0;

@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace Ycs;
 
+/// <summary>The event of a <see cref="YArray"/> observer: what a transaction changed in the array.</summary>
 public sealed class YArrayEvent : YEvent
 {
     internal YArrayEvent(YArray arr, Transaction transaction)

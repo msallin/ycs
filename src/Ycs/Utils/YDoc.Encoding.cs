@@ -30,7 +30,12 @@ public sealed partial class YDoc
         ApplyUpdate(update, false, origin!, limits!);
 
     /// <inheritdoc cref="ApplyUpdate(ReadOnlySpan{byte}, object, UpdateLimits)"/>
+    /// <param name="update">The update.</param>
     /// <param name="format">The encoding of <paramref name="update"/>.</param>
+    /// <param name="origin">Stored on the transaction; observers and the undo manager see it.</param>
+    /// <param name="limits">
+    /// For this update instead of <see cref="YDocOptions.Limits"/>; null for the document's.
+    /// </param>
     public bool ApplyUpdate(ReadOnlySpan<byte> update, UpdateFormat format, object? origin = null, UpdateLimits? limits = null) =>
         ApplyUpdate(update, format.IsV2(), origin!, limits!);
 

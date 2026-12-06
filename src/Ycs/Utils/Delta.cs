@@ -34,6 +34,9 @@ public abstract record Delta
         public bool Equals(InsertItems? other) =>
             other is not null && Equals(Attributes, other.Attributes) && Items.SequenceEqual(other.Items);
 
+        /// <summary>
+        /// Consistent with <see cref="Equals(InsertItems?)"/>: hashes the attributes and the items in order.
+        /// </summary>
         public override int GetHashCode()
         {
             var hash = new HashCode();
@@ -46,6 +49,7 @@ public abstract record Delta
             return hash.ToHashCode();
         }
 
+        /// <inheritdoc/>
         protected override bool PrintMembers(System.Text.StringBuilder builder)
         {
             base.PrintMembers(builder);
@@ -54,7 +58,14 @@ public abstract record Delta
         }
     }
 
+    /// <summary>
+    /// Keeps <paramref name="Length"/> positions of a text unchanged, or formats them when <see
+    /// cref="Delta.Attributes"/> is set.
+    /// </summary>
+    /// <param name="Length">The number of positions kept, in UTF-16 code units for a text and 1 per embed.</param>
     public sealed record Retain(int Length) : Delta;
 
+    /// <summary>Removes <paramref name="Length"/> positions of a text, an array or an XML fragment.</summary>
+    /// <param name="Length">The number of positions removed, counted as for <see cref="Retain"/>.</param>
     public sealed record Delete(int Length) : Delta;
 }

@@ -12,13 +12,16 @@ public sealed partial class YArray
 
         internal Enumerator(RawEnumerator raw) => _raw = raw;
 
+        /// <summary>The value at the enumerator's position; valid after <see cref="MoveNext"/> returned true.</summary>
         public readonly YValue Current => YValue.FromStored(_raw.Stored);
 
         readonly object IEnumerator.Current => Current;
 
+        /// <summary>Moves to the next value; false at the end.</summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool MoveNext() => _raw.MoveNext();
 
+        /// <inheritdoc/>
         public void Dispose() => _raw.Dispose();
 
         void IEnumerator.Reset() => throw new NotSupportedException();

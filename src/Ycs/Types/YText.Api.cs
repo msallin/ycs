@@ -16,6 +16,9 @@ public partial class YText
     /// </summary>
     public IDisposable Observe(Action<YTextEvent> handler) => AddObserver(handler);
 
+    /// <summary>
+    /// Creates a text that is not in a document yet, holding <paramref name="text"/> when it is not null.
+    /// </summary>
     public YText(string? text = null)
     {
         if (text != null)
@@ -27,6 +30,7 @@ public partial class YText
     /// <summary>
     /// Applies <paramref name="delta"/> (Yjs' <c>applyDelta</c>): inserts, retains (which formats) and deletes, in order, from the start.
     /// </summary>
+    /// <param name="delta">The operations, applied in order from the start of the text.</param>
     /// <param name="sanitize">Whether a newline that ends the last insert is kept (Quill's trailing newline is not part of the text when false).</param>
     /// <exception cref="ArgumentException">The delta holds an <see cref="Delta.InsertItems"/>, which is for arrays; nothing was applied.</exception>
     public void ApplyDelta(IEnumerable<Delta> delta, bool sanitize = true)
@@ -299,6 +303,10 @@ public partial class YText
         }
     }
 
+    /// <summary>
+    /// Inserts <paramref name="text"/> at <paramref name="index"/> with <paramref name="attributes"/> as its formatting
+    /// (Yjs' <c>insert(index, text, attributes)</c>); an empty string changes nothing.
+    /// </summary>
     public void Insert(int index, string text, YAttributes? attributes = null) => Insert(index, text.AsMemory(), attributes);
 
     /// <summary>
@@ -358,6 +366,9 @@ public partial class YText
     /// <summary>Inserts <paramref name="text"/> at the end.</summary>
     public void Append(string text, YAttributes? attributes = null) => Insert(Length, text, attributes);
 
+    /// <summary>
+    /// Deletes <paramref name="length"/> positions from <paramref name="index"/> (Yjs' <c>delete(index, length)</c>).
+    /// </summary>
     public void Remove(int index, int length)
     {
         if (length == 0)
@@ -375,6 +386,11 @@ public partial class YText
         }
     }
 
+    /// <summary>
+    /// Applies <paramref name="attributes"/> to the <paramref name="length"/> positions from <paramref name="index"/>
+    /// (Yjs' <c>format</c>); a <see cref="YValue.Null"/> value removes that attribute.
+    /// </summary>
+    /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is null.</exception>
     public void Format(int index, int length, YAttributes attributes)
     {
         ArgumentNullException.ThrowIfNull(attributes);
@@ -406,7 +422,7 @@ public partial class YText
     /// <summary>
     /// Makes this text plain text: deletes, in one transaction, every embed, nested type and other
     /// content that is not a string, and every formatting attribute. Afterwards <c>Length</c> is the
-    /// length of <see cref="ToString"/>, and an index into one is an index into the other. For a peer
+    /// length of <see cref="ToString()"/>, and an index into one is an index into the other. For a peer
     /// that shows the text in a plain-text editor (a textarea), where such content would shift every
     /// later position. Strings are left as they are.
     /// </summary>
@@ -450,7 +466,7 @@ public partial class YText
     /// <summary>
     /// The text, without formatting and embeds (Yjs' <c>toString()</c>). The string is kept until the
     /// text changes, so asking again for an unchanged text allocates nothing; to fill a buffer of your
-    /// own instead, use <see cref="CopyTo"/> or <see cref="WriteTo"/>.
+    /// own instead, use <see cref="CopyTo"/> or <see cref="WriteTo(IBufferWriter{char})"/>.
     /// </summary>
     public override string ToString()
     {
@@ -490,7 +506,7 @@ public partial class YText
 
     /// <summary>
     /// The characters of the range <paramref name="start"/>, <paramref name="length"/> long, in the index space of <see cref="Length"/>,
-    /// <see cref="Insert"/>, <see cref="Remove"/> and <see cref="Format"/>: an embed in the range counts one but adds nothing to the
+    /// <see cref="Insert(int, string, YAttributes)"/>, <see cref="Remove"/> and <see cref="Format"/>: an embed in the range counts one but adds nothing to the
     /// result. It walks the text (a pooled copy, no string of the whole), so reading a character at a time is quadratic: use <see cref="CopyTo"/>.
     /// </summary>
     /// <exception cref="ArgumentOutOfRangeException">The range is not within the text, that is within 0 and <see cref="Length"/>.</exception>
@@ -596,7 +612,7 @@ public partial class YText
     }
 
     /// <summary>
-    /// Writes the text, as <see cref="ToString"/> returns it, to <paramref name="writer"/>, one run of
+    /// Writes the text, as <see cref="ToString()"/> returns it, to <paramref name="writer"/>, one run of
     /// characters at a time, without allocating. If the writer's <c>GetSpan</c> edits the text, each run is written as it is
     /// when its span is given: a run deleted meanwhile writes nothing, one split or merged writes its current text from where it began.
     /// </summary>
@@ -618,6 +634,9 @@ public partial class YText
         }
     }
 
+    /// <summary>
+    /// A copy that is not in a document: the same text, embeds and attributes, with nested types cloned too.
+    /// </summary>
     public YText Clone() => (YText)InternalClone();
 
     /// <summary>
@@ -626,6 +645,10 @@ public partial class YText
     /// </summary>
     internal override object ToJsonTree() => ToString();
 
+    /// <summary>
+    /// Removes the text's own attribute <paramref name="name"/> (not a formatting attribute); no-op when unset.
+    /// </summary>
+    /// <exception cref="ArgumentNullException"><paramref name="name"/> is null.</exception>
     public void RemoveAttribute(string name)
     {
         ArgumentNullException.ThrowIfNull(name);
@@ -639,6 +662,10 @@ public partial class YText
         }
     }
 
+    /// <summary>
+    /// Sets the text's own attribute <paramref name="name"/> (not a formatting attribute) to <paramref name="value"/>.
+    /// </summary>
+    /// <exception cref="ArgumentNullException"><paramref name="name"/> is null.</exception>
     public void SetAttribute(string name, YValue value)
     {
         ArgumentNullException.ThrowIfNull(name);

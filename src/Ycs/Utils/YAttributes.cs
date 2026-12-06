@@ -29,8 +29,10 @@ public sealed class YAttributes : IReadOnlyDictionary<string, YValue>, IEquatabl
         _entries = capacity == 0 ? NoEntries : new KeyValuePair<string, YValue>[capacity];
     }
 
+    /// <summary>The number of attributes.</summary>
     public int Count => _count;
 
+    /// <summary>The attribute names, in insertion order.</summary>
     public IEnumerable<string> Keys
     {
         get
@@ -42,6 +44,7 @@ public sealed class YAttributes : IReadOnlyDictionary<string, YValue>, IEquatabl
         }
     }
 
+    /// <summary>The attribute values, in the order of <see cref="Keys"/>.</summary>
     public IEnumerable<YValue> Values
     {
         get
@@ -53,6 +56,8 @@ public sealed class YAttributes : IReadOnlyDictionary<string, YValue>, IEquatabl
         }
     }
 
+    /// <summary>The value of attribute <paramref name="key"/>.</summary>
+    /// <exception cref="KeyNotFoundException">There is no such attribute.</exception>
     public YValue this[string key] => TryGetValue(key, out var value) ? value : throw new KeyNotFoundException($"The operation has no attribute '{key}'.");
 
     internal KeyValuePair<string, YValue> EntryAt(int index) => _entries[index];
@@ -92,8 +97,10 @@ public sealed class YAttributes : IReadOnlyDictionary<string, YValue>, IEquatabl
         return result;
     }
 
+    /// <summary>A set of the one attribute <paramref name="pair"/>.</summary>
     public static implicit operator YAttributes((string Key, YValue Value) pair) => Create([new(pair.Key, pair.Value)]);
 
+    /// <summary>A set of the entries of <paramref name="entries"/>, as <see cref="From"/>; null for null.</summary>
     [return: System.Diagnostics.CodeAnalysis.NotNullIfNotNull(nameof(entries))]
     public static implicit operator YAttributes?(Dictionary<string, YValue>? entries) => entries == null ? null : From(entries);
 
@@ -121,8 +128,13 @@ public sealed class YAttributes : IReadOnlyDictionary<string, YValue>, IEquatabl
         Add(key, value);
     }
 
+    /// <summary>Whether an attribute of the name <paramref name="key"/> exists (ordinal).</summary>
     public bool ContainsKey(string key) => TryGetValue(key, out _);
 
+    /// <summary>
+    /// Looks up attribute <paramref name="key"/> (ordinal); <paramref name="value"/> is <c>default</c> when
+    /// there is none.
+    /// </summary>
     public bool TryGetValue(string key, out YValue value)
     {
         for (var i = 0; i < _count; i++)
@@ -138,6 +150,7 @@ public sealed class YAttributes : IReadOnlyDictionary<string, YValue>, IEquatabl
         return false;
     }
 
+    /// <summary>Enumerates the attributes in insertion order.</summary>
     public IEnumerator<KeyValuePair<string, YValue>> GetEnumerator()
     {
         for (var i = 0; i < _count; i++)
@@ -148,6 +161,7 @@ public sealed class YAttributes : IReadOnlyDictionary<string, YValue>, IEquatabl
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
+    /// <summary>Whether both sets hold the same keys (ordinal) with equal values, in any order.</summary>
     public bool Equals(YAttributes? other)
     {
         if (ReferenceEquals(this, other))
@@ -171,8 +185,10 @@ public sealed class YAttributes : IReadOnlyDictionary<string, YValue>, IEquatabl
         return true;
     }
 
+    /// <inheritdoc/>
     public override bool Equals(object? obj) => Equals(obj as YAttributes);
 
+    /// <summary>Order-independent, consistent with <see cref="Equals(YAttributes?)"/>.</summary>
     public override int GetHashCode()
     {
         // A sum of the entries' hashes modulo 2^32, so the order does not matter.

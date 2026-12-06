@@ -37,7 +37,9 @@ internal static class EncodingUtils
         }
     }
 
+    /// <param name="encoder">Receives the structs.</param>
     /// <param name="structs">All structs by 'client'.</param>
+    /// <param name="client">The client whose structs are written.</param>
     /// <param name="clock">Write structs starting with 'ItemId(client,clock)'.</param>
     public static void WriteStructs(IUpdateEncoder encoder, ClientStructs structs, long client, long clock)
     {
@@ -301,11 +303,15 @@ internal static class EncodingUtils
         private long _clock;
         private object?[]? _values;
 
-        /// <param name="clients">An empty set to find a client listed twice; one is created when needed if null.</param>
         /// <param name="staging">
         /// An empty table that takes the structs read: one client range per section, one staged struct per struct.
         /// The cursor only appends; the table's owner resets it.
         /// </param>
+        /// <param name="sections">The number of sections (one per client) the update announces.</param>
+        /// <param name="clients">
+        /// An empty set to find a client listed twice; one is created when needed if null.
+        /// </param>
+        /// <param name="reserve">Whether the table keeps every struct; see <see cref="Begin{TDecoder}"/>.</param>
         private StructCursor(StagingTable staging, long sections, HashSet<long>? clients, bool reserve)
         {
             _reserve = reserve;
@@ -318,6 +324,12 @@ internal static class EncodingUtils
         /// Reads the number of sections from <paramref name="decoder"/>, which is then read through only by this cursor until
         /// <see cref="NextStaged"/> returns -1. <paramref name="input"/> is the input the decoder was made over.
         /// </summary>
+        /// <param name="decoder">The decoder over <paramref name="input"/>, positioned at the section count.</param>
+        /// <param name="input">The input the decoder was made over.</param>
+        /// <param name="staging">The empty table that takes the structs read.</param>
+        /// <param name="seenClients">
+        /// An empty set to find a client listed twice; one is created when needed if null.
+        /// </param>
         /// <param name="reserve">
         /// Whether the table keeps every struct (not one at a time, as a streaming reader's does): a section then
         /// reserves room for the structs it announces, as far as the input can hold them.

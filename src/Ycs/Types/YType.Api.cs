@@ -2,7 +2,11 @@ namespace Ycs;
 
 public abstract partial class YType
 {
+    /// <summary>The document this type is part of; null until it is added to one.</summary>
     public YDoc? Doc { get; private protected set; }
+    /// <summary>
+    /// The shared type that holds this one; null for a root type, or one that is not in a document yet.
+    /// </summary>
     public YType? Parent => ParentType;
 
     /// <summary>

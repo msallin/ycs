@@ -128,7 +128,11 @@ public static class SyncProtocol
         ReadSyncMessage(message, reply, doc, UpdateFormat.V1, origin);
 
     /// <inheritdoc cref="ReadSyncMessage(ReadOnlySpan{byte}, IBufferWriter{byte}, YDoc, object)"/>
+    /// <param name="message">The message without the y-websocket message type, read in place.</param>
+    /// <param name="reply">Receives the answer to a step 1.</param>
+    /// <param name="doc">The document that answers a step 1 and applies a step 2 or an update.</param>
     /// <param name="format">The encoding of the updates the message carries and of the answer to a step 1.</param>
+    /// <param name="origin">The origin of the transaction that applies an update; null for none.</param>
     public static SyncReadResult ReadSyncMessage(ReadOnlySpan<byte> message, IBufferWriter<byte> reply, YDoc doc, UpdateFormat format, object? origin = null)
     {
         ArgumentNullException.ThrowIfNull(reply);

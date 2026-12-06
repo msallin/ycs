@@ -15,11 +15,13 @@ public sealed partial class YArray : IReadOnlyList<YValue>
     /// </summary>
     public IDisposable Observe(Action<YArrayEvent> handler) => AddObserver(handler);
 
+    /// <summary>Creates an empty array that is not in a document yet; add it to one to share it.</summary>
     public YArray()
     {
         _prelimContent = new List<object?>();
     }
 
+    /// <summary>Creates an array holding <paramref name="values"/> that is not in a document yet.</summary>
     public YArray(params ReadOnlySpan<YValue> values)
     {
         _prelimContent = new List<object?>(values.Length);
@@ -29,6 +31,7 @@ public sealed partial class YArray : IReadOnlyList<YValue>
         }
     }
 
+    /// <summary>The number of values; for an array that is not in a document yet, those it was given.</summary>
     public int Count => Length;
 
     internal override int Length => _prelimContent?.Count ?? base.Length;
@@ -56,6 +59,10 @@ public sealed partial class YArray : IReadOnlyList<YValue>
         return true;
     }
 
+    /// <summary>
+    /// A copy that is not in a document: the same values, with each nested shared type cloned too (Yjs'
+    /// <c>clone()</c>).
+    /// </summary>
     public YArray Clone() => (YArray)InternalClone();
 
     /// <summary>
@@ -183,6 +190,7 @@ public sealed partial class YArray : IReadOnlyList<YValue>
         return result;
     }
 
+    /// <summary>A copy of all values, in order, as an array.</summary>
     public YValue[] ToArray()
     {
         var result = new YValue[Count];

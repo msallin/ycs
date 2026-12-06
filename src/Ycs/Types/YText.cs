@@ -814,6 +814,9 @@ public partial class YText : YArrayBase
         return negatedAttributes;
     }
 
+    /// <param name="transaction">The transaction that inserts.</param>
+    /// <param name="currPos">Where to insert; moved past the inserted content.</param>
+    /// <param name="embed">The content: a string, or an embed.</param>
     /// <param name="attributes">The attributes of the text; null for none. Attributes at the position that are not in them are set to null in them, as in Yjs.</param>
     private void InsertText(Transaction transaction, ref ItemTextListPosition currPos, object? embed, IDictionary<string, object?>? attributes) =>
         InsertContent(transaction, ref currPos, embed is string, embed, embed as string, attributes);
@@ -821,7 +824,12 @@ public partial class YText : YArrayBase
     private void InsertText(Transaction transaction, ref ItemTextListPosition currPos, ReadOnlySpan<char> text, IDictionary<string, object?>? attributes) =>
         InsertContent(transaction, ref currPos, isText: true, null, text, attributes);
 
+    /// <param name="transaction">The transaction that inserts.</param>
+    /// <param name="currPos">Where to insert; moved past the inserted content.</param>
     /// <param name="isText">Whether <paramref name="chars"/> is the content; otherwise <paramref name="embed"/> is.</param>
+    /// <param name="embed">The embed, when <paramref name="isText"/> is false.</param>
+    /// <param name="chars">The text, when <paramref name="isText"/> is true.</param>
+    /// <param name="attributes">The attributes of the content; null for none.</param>
     private void InsertContent(Transaction transaction, ref ItemTextListPosition currPos, bool isText, object? embed, ReadOnlySpan<char> chars, IDictionary<string, object?>? attributes)
     {
         if (embed is YType nested)
@@ -963,6 +971,8 @@ public partial class YText : YArrayBase
     /// countable item that is not deleted, a format is deleted when a later one in the gap sets the
     /// same key, or when the attribute already had its value at <paramref name="start"/>.
     /// </summary>
+    /// <param name="transaction">The transaction that deletes.</param>
+    /// <param name="start">Where the gap begins.</param>
     /// <param name="curr">Exclusive end of the part of the gap before the position; <paramref name="currAttributes"/> is corrected for what is deleted there.</param>
     /// <param name="startAttributes">The attributes at <paramref name="start"/>; null for none.</param>
     /// <param name="currAttributes">The attributes at <paramref name="curr"/>; null for none.</param>

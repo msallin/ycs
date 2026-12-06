@@ -30,7 +30,7 @@ internal sealed partial class StructStore
     /// Counts the structs added and the splits that rewrite characters (a split surrogate pair). Every change to the
     /// content of a type adds a struct, splits one that way or deletes, and a delete of countable
     /// content lowers the type's <see cref="YType.Length"/>: so while this and the length are
-    /// unchanged, so is the content (<see cref="YText.ToString"/> caches on it).
+    /// unchanged, so is the content (<see cref="YText.ToString()"/> caches on it).
     /// </summary>
     internal long Version { get; private set; }
 
@@ -389,6 +389,10 @@ internal sealed partial class StructStore
     /// when structs of its own waited for them, otherwise <see cref="YDoc.PendingDropped"/> reports the drop.
     /// See docs/api.md, "Atomicity".
     /// </summary>
+    /// <param name="transaction">The transaction the update is applied in.</param>
+    /// <param name="table">The structs the update holds, read.</param>
+    /// <param name="ds">The delete set of the update.</param>
+    /// <param name="limits">What the update may cost.</param>
     /// <param name="retrying">For the pending structs themselves, which were admitted to pending when they arrived.</param>
     /// <returns>Whether the document changed: structs integrated, items deleted, or structs or deletions set aside to wait.</returns>
     internal bool ApplyUpdate(Transaction transaction, StagingTable table, DeleteSet ds, UpdateLimits limits, bool retrying = false)

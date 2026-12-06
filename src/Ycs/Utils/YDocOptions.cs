@@ -17,6 +17,9 @@ public sealed record YDocOptions
     /// <summary>A subdocument's meta travels with its item.</summary>
     public YValue Meta { get; init; }
 
+    /// <summary>
+    /// Whether a subdocument is requested to load as soon as it is added to its parent (Yjs' <c>autoLoad</c>).
+    /// </summary>
     public bool AutoLoad { get; init; }
 
     /// <summary>Whether the document should be synced by the provider now; <see cref="YDoc.Load"/> sets it. Yjs' default is true.</summary>

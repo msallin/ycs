@@ -5,6 +5,8 @@ namespace Ycs;
 
 public sealed partial class YXmlElement
 {
+    /// <summary>Creates an element named <paramref name="nodeName"/> that is not in a document yet.</summary>
+    /// <exception cref="ArgumentNullException"><paramref name="nodeName"/> is null.</exception>
     public YXmlElement(string nodeName)
     {
         ArgumentNullException.ThrowIfNull(nodeName);
@@ -12,6 +14,7 @@ public sealed partial class YXmlElement
         _prelimAttrs = new Dictionary<string, object?>();
     }
 
+    /// <summary>The tag name of the element (Yjs' <c>nodeName</c>), fixed when it is created.</summary>
     public string NodeName { get; }
 
     /// <summary>
@@ -38,6 +41,7 @@ public sealed partial class YXmlElement
         }
     }
 
+    /// <summary>A copy that is not in a document: the same name, attributes and children, cloned too.</summary>
     public new YXmlElement Clone() => (YXmlElement)InternalClone();
 
     /// <summary>

@@ -41,6 +41,8 @@ internal sealed class UpdateReader
     /// Decodes <paramref name="update"/> in place. Nothing decoded refers to it, not even during the lease. Malformed input throws (as the
     /// decoders do; the caller wraps it in a <see cref="YUpdateException"/>), and the reader is released.
     /// </summary>
+    /// <param name="update">The encoded update.</param>
+    /// <param name="v2">Whether <paramref name="update"/> is in the v2 format.</param>
     /// <param name="maxStructs">The most structs the update may hold (<see cref="UpdateLimits.MaxStructsPerUpdate"/>).</param>
     /// <param name="maxDepth">How deeply values may be nested (<see cref="UpdateLimits.MaxDepth"/>).</param>
     public static Lease Read(ReadOnlySpan<byte> update, bool v2, long maxStructs, int maxDepth = UpdateLimits.DefaultMaxDepth)

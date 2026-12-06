@@ -11,6 +11,9 @@ public sealed partial class YXmlText
     // JS has no explicit constructor here: a derived class without one implicitly forwards its
     // arguments to 'super(...)', so 'new Y.XmlText(str)' still works (verified against real Yjs).
     // C# doesn't do that forwarding, so it's spelled out explicitly to match.
+    /// <summary>
+    /// Creates an XML text node that is not in a document yet, holding <paramref name="text"/> when not null.
+    /// </summary>
     public YXmlText(string? text = null)
         : base(text)
     {
@@ -41,6 +44,7 @@ public sealed partial class YXmlText
         }
     }
 
+    /// <summary>A copy that is not in a document: the same text, embeds and attributes.</summary>
     public new YXmlText Clone() => (YXmlText)InternalClone();
 
     /// <summary>

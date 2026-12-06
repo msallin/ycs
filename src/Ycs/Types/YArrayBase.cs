@@ -2,6 +2,10 @@ using System.Diagnostics;
 
 namespace Ycs;
 
+/// <summary>
+/// The list behavior of <see cref="YArray"/> and <see cref="YXmlFragment"/>: an ordered sequence of children that
+/// is edited by index. It has no public constructor; use one of those two.
+/// </summary>
 public abstract partial class YArrayBase : YType
 {
     internal sealed class ArraySearchMarker

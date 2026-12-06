@@ -36,19 +36,25 @@ public readonly partial struct YValue : IEquatable<YValue>
         _bits = bits;
     }
 
+    /// <summary>What the value holds.</summary>
     public YValueKind Kind => _kind;
 
+    /// <summary>Whether the value is <see cref="YValueKind.Null"/>, as <c>default(YValue)</c> is.</summary>
     public bool IsNull => _kind == YValueKind.Null;
 
+    /// <summary>The null value, equal to <c>default(YValue)</c>.</summary>
     public static YValue Null => default;
 
+    /// <summary>The boolean true.</summary>
     public static YValue True { get; } = new(YValueKind.Boolean, null, 1);
 
+    /// <summary>The boolean false.</summary>
     public static YValue False { get; } = new(YValueKind.Boolean, null, 0);
 
     /// <summary>A JavaScript BigInt, which Yjs writes as 64 bits signed; a number of the same value is a different value.</summary>
     public static YValue BigInt(long value) => new(YValueKind.BigInt, null, value);
 
+    /// <summary>A byte array holding a copy of <paramref name="bytes"/> (a <c>Uint8Array</c>).</summary>
     public static YValue Bytes(ReadOnlySpan<byte> bytes) => new(YValueKind.Bytes, bytes.ToArray(), 0);
 
     /// <summary>An array of <paramref name="items"/>. A shared type or a subdocument is not a value of an array: the encoding has no form for it.</summary>
@@ -278,44 +284,64 @@ public readonly partial struct YValue : IEquatable<YValue>
         }
     }
 
+    /// <summary>The boolean <paramref name="value"/>.</summary>
     public static implicit operator YValue(bool value) => value ? True : False;
 
+    /// <summary>The number <paramref name="value"/>.</summary>
     public static implicit operator YValue(int value) => Number(value);
 
     /// <exception cref="ArgumentOutOfRangeException">The integer lies beyond ±(2^53 - 1): a JavaScript number cannot hold it exactly; use <see cref="BigInt(long)"/>.</exception>
     public static implicit operator YValue(long value) =>
         value >= -JsValue.MaxSafeInteger && value <= JsValue.MaxSafeInteger ? Number(value) : throw AnyEncoding.OutOfRange(value);
 
+    /// <summary>The number <paramref name="value"/>, which may be NaN or infinite.</summary>
     public static implicit operator YValue(double value) => Number(value);
 
+    /// <summary>The string <paramref name="value"/>; null gives <see cref="Null"/>.</summary>
     public static implicit operator YValue(string? value) => value == null ? default : new YValue(YValueKind.String, value, 0);
 
     /// <summary>The bytes are copied.</summary>
     public static implicit operator YValue(byte[]? value) => value == null ? default : new YValue(YValueKind.Bytes, value.Clone(), 0);
 
+    /// <summary>The shared type <paramref name="value"/>; null gives <see cref="Null"/>.</summary>
     public static implicit operator YValue(YType? value) => value == null ? default : new YValue(YValueKind.SharedType, value, 0);
 
+    /// <summary>The subdocument <paramref name="value"/>; null gives <see cref="Null"/>.</summary>
     public static implicit operator YValue(YDoc? value) => value == null ? default : new YValue(YValueKind.Document, value, 0);
 
+    /// <summary>As <see cref="GetBoolean"/>.</summary>
+    /// <exception cref="InvalidOperationException">The value is not a boolean.</exception>
     public static explicit operator bool(YValue value) => value.GetBoolean();
 
+    /// <summary>As <see cref="GetInt32"/>.</summary>
+    /// <exception cref="InvalidOperationException">
+    /// The value is not an integral number within the range of an <see cref="int"/>.
+    /// </exception>
     public static explicit operator int(YValue value) => value.GetInt32();
 
+    /// <summary>As <see cref="GetInt64"/>.</summary>
+    /// <exception cref="InvalidOperationException">The value is not an integral number within ±2^53.</exception>
     public static explicit operator long(YValue value) => value.GetInt64();
 
+    /// <summary>As <see cref="GetDouble"/>.</summary>
+    /// <exception cref="InvalidOperationException">The value is not a number.</exception>
     public static explicit operator double(YValue value) => value.GetDouble();
 
+    /// <summary>As <see cref="GetString"/>.</summary>
+    /// <exception cref="InvalidOperationException">The value is not a string.</exception>
     public static explicit operator string(YValue value) => value.GetString();
 
     /// <summary>A copy of the bytes.</summary>
     public static explicit operator byte[](YValue value) => value.GetBytes();
 
+    /// <summary>Whether the value is a boolean, which <paramref name="value"/> then holds.</summary>
     public bool TryGetBoolean(out bool value)
     {
         value = _kind == YValueKind.Boolean && _bits != 0;
         return _kind == YValueKind.Boolean;
     }
 
+    /// <summary>Whether the value is a number, which <paramref name="value"/> then holds.</summary>
     public bool TryGetDouble(out double value)
     {
         value = _kind == YValueKind.Number ? BitConverter.Int64BitsToDouble(_bits) : 0;
@@ -341,6 +367,10 @@ public readonly partial struct YValue : IEquatable<YValue>
         return true;
     }
 
+    /// <summary>
+    /// Whether the value is an integral number within the range of an <see cref="int"/>, which <paramref name="value"/>
+    /// then holds.
+    /// </summary>
     public bool TryGetInt32(out int value)
     {
         value = 0;
@@ -360,6 +390,7 @@ public readonly partial struct YValue : IEquatable<YValue>
         return _kind == YValueKind.BigInt;
     }
 
+    /// <summary>Whether the value is a string, which <paramref name="value"/> then holds.</summary>
     public bool TryGetString([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out string? value)
     {
         value = _kind == YValueKind.String ? (string)_object! : null;
@@ -381,6 +412,7 @@ public readonly partial struct YValue : IEquatable<YValue>
         return value != null;
     }
 
+    /// <summary>Whether the value is a subdocument, which <paramref name="value"/> then holds.</summary>
     public bool TryGetDocument([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out YDoc? value)
     {
         value = _object as YDoc;
@@ -419,6 +451,10 @@ public readonly partial struct YValue : IEquatable<YValue>
     public YValue this[int index] =>
         _object is FrozenList list ? FromStored(list.RawAt(index)) : throw NotA("an array");
 
+    /// <summary>The items of the array in order.</summary>
+    /// <exception cref="InvalidOperationException">
+    /// The value is not an array; thrown when the enumeration starts.
+    /// </exception>
     public IEnumerable<YValue> EnumerateArray()
     {
         var list = _object as FrozenList ?? throw NotA("an array");
@@ -462,6 +498,10 @@ public readonly partial struct YValue : IEquatable<YValue>
     /// <summary>The JSON text of the value, as <see cref="ToJsonString"/>.</summary>
     public override string ToString() => ToJsonString();
 
+    /// <summary>
+    /// Equality by value: same kind and contents; shared types and subdocuments by reference. See the remarks of the
+    /// type.
+    /// </summary>
     public bool Equals(YValue other)
     {
         if (_kind != other._kind)
@@ -481,8 +521,12 @@ public readonly partial struct YValue : IEquatable<YValue>
         };
     }
 
+    /// <inheritdoc/>
     public override bool Equals(object? obj) => obj is YValue other && Equals(other);
 
+    /// <summary>
+    /// Consistent with <see cref="Equals(YValue)"/>; hashes the kind and the size or content, not nested items.
+    /// </summary>
     public override int GetHashCode() => _kind switch
     {
         YValueKind.Null => 0,
@@ -495,8 +539,10 @@ public readonly partial struct YValue : IEquatable<YValue>
         _ => HashCode.Combine(_kind, System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(_object)),
     };
 
+    /// <summary>As <see cref="Equals(YValue)"/>.</summary>
     public static bool operator ==(YValue left, YValue right) => left.Equals(right);
 
+    /// <summary>The negation of <see cref="Equals(YValue)"/>.</summary>
     public static bool operator !=(YValue left, YValue right) => !left.Equals(right);
 
     // Without recursion: the nesting is bounded only by the limits of an update.

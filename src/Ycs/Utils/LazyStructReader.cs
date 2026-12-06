@@ -17,6 +17,10 @@ internal sealed class LazyStructReader<TDecoder>
     private TDecoder _decoder;
     private readonly bool _filterSkips;
 
+    /// <param name="decoder">
+    /// The decoder over <paramref name="input"/>, positioned at the start of the update's structs.
+    /// </param>
+    /// <param name="filterSkips">Whether <see cref="Next"/> passes over the skip structs that mark a gap.</param>
     /// <param name="table">An empty table, the reader's own until the update is read.</param>
     /// <remarks>
     /// The table holds the current struct only (it is <see cref="StagingTable.Truncate"/>d before each read), so what a

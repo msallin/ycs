@@ -7,19 +7,30 @@ public sealed partial class YDoc
 {
     /// <summary>The one the options named, or a random one made when it is first read (a document that never reads it costs none).</summary>
     public string Guid => _guid ??= _opts.Guid ?? System.Guid.NewGuid().ToString("D");
+    /// <summary>
+    /// Whether deleted content is collected (Yjs' <c>gc</c>); a snapshot read needs a document that keeps it.
+    /// </summary>
     public bool GarbageCollection => _opts.GarbageCollection;
+    /// <summary>Whether, as a subdocument, it is requested to load as soon as it is added to its parent.</summary>
     public bool AutoLoad => _opts.AutoLoad;
+    /// <summary>The meta the document was made with; a subdocument's meta travels with its item.</summary>
     public YValue Meta => _opts.Meta;
 
     internal Func<ItemView, bool> GcFilter => _opts.GarbageCollectionFilter ?? YDocOptions.DefaultGcFilter;
 
     /// <summary>What an applied update may cost (<see cref="YDocOptions.Limits"/>).</summary>
     public UpdateLimits Limits => _opts.Limits;
+    /// <summary>
+    /// Yjs' <c>collectionid</c>: the collection of the provider this document belongs to; not encoded.
+    /// </summary>
     public string? CollectionId { get; internal set; }
 
     /// <summary>Whether the document should be synced by the provider now (Yjs' <c>shouldLoad</c>); <see cref="Load"/> sets it.</summary>
     public bool ShouldLoad { get; private set; }
 
+    /// <summary>
+    /// Creates an empty document with a random client id unless <paramref name="options"/> names one.
+    /// </summary>
     public YDoc(YDocOptions? options = null)
     {
         _opts = options ?? YDocOptions.Default;
@@ -46,8 +57,10 @@ public sealed partial class YDoc
         ShouldLoad = true;
     }
 
+    /// <summary>The state vector and delete set of the document as it is now (Yjs' <c>snapshot(doc)</c>).</summary>
     public Snapshot CreateSnapshot() => new Snapshot(new DeleteSet(Store), Store.GetStateVector());
 
+    /// <summary>The distinct guids of the subdocuments in this document (Yjs' <c>getSubdocGuids()</c>).</summary>
     public IEnumerable<string> GetSubdocGuids()
     {
         return _subdocs == null ? new HashSet<string>() : new HashSet<string>(_subdocs.Select(sd => sd.Guid));
@@ -105,6 +118,9 @@ public sealed partial class YDoc
         }
     }
 
+    /// <summary>
+    /// Fires at the end of each transaction, before its observers are called (Yjs' <c>beforeObserverCalls</c>).
+    /// </summary>
     public event EventHandler<Transaction>? BeforeObserverCalls
     {
         add => YDocEvents.Add(ref Events.BeforeObserverCalls, value);
@@ -116,6 +132,7 @@ public sealed partial class YDoc
             }
         }
     }
+    /// <summary>Fires when a transaction starts, before it changes anything (Yjs' <c>beforeTransaction</c>).</summary>
     public event EventHandler<Transaction>? BeforeTransaction
     {
         add => YDocEvents.Add(ref Events.BeforeTransaction, value);
@@ -127,6 +144,9 @@ public sealed partial class YDoc
             }
         }
     }
+    /// <summary>
+    /// Fires after the observers of each transaction have run, before its cleanup (Yjs' <c>afterTransaction</c>).
+    /// </summary>
     public event EventHandler<Transaction>? AfterTransaction
     {
         add => YDocEvents.Add(ref Events.AfterTransaction, value);
@@ -138,6 +158,9 @@ public sealed partial class YDoc
             }
         }
     }
+    /// <summary>
+    /// Fires when the cleanup of each transaction has finished (Yjs' <c>afterTransactionCleanup</c>).
+    /// </summary>
     public event EventHandler<Transaction>? AfterTransactionCleanup
     {
         add => YDocEvents.Add(ref Events.AfterTransactionCleanup, value);
@@ -149,6 +172,7 @@ public sealed partial class YDoc
             }
         }
     }
+    /// <summary>Fires when a batch of transactions starts: before the first transaction that is not nested.</summary>
     public event EventHandler? BeforeAllTransactions
     {
         add => YDocEvents.Add(ref Events.BeforeAllTransactions, value);
@@ -160,6 +184,10 @@ public sealed partial class YDoc
             }
         }
     }
+    /// <summary>
+    /// Fires when a batch of transactions has been cleaned up, with all of them in order
+    /// (Yjs' <c>afterAllTransactions</c>).
+    /// </summary>
     public event EventHandler<IReadOnlyList<Transaction>>? AfterAllTransactions
     {
         add => YDocEvents.Add(ref Events.AfterAllTransactions, value);
@@ -206,6 +234,9 @@ public sealed partial class YDoc
             }
         }
     }
+    /// <summary>
+    /// Fires once when <see cref="Destroy"/> has run, directly or because the subdocument was removed.
+    /// </summary>
     public event EventHandler? Destroyed
     {
         add => YDocEvents.Add(ref Events.Destroyed, value);
@@ -235,6 +266,9 @@ public sealed partial class YDoc
             }
         }
     }
+    /// <summary>
+    /// Fires after a transaction that added, removed or requested to load subdocuments (Yjs' <c>subdocs</c>).
+    /// </summary>
     public event EventHandler<SubdocsEventArgs>? SubdocsChanged
     {
         add => YDocEvents.Add(ref Events.SubdocsChanged, value);
@@ -247,6 +281,9 @@ public sealed partial class YDoc
         }
     }
 
+    /// <summary>
+    /// The client id this document writes its structs under; no two peers that edit concurrently share one.
+    /// </summary>
     public long ClientId { get; internal set; }
 
     /// <summary>
@@ -360,16 +397,28 @@ public sealed partial class YDoc
         where TState : allows ref struct =>
         throw new NotSupportedException("Transactions are synchronous.");
 
+    /// <summary>
+    /// The root array <paramref name="name"/>, created when it does not exist (Yjs' <c>getArray</c>).
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The root <paramref name="name"/> is of another type.</exception>
     public YArray GetArray(string name = "")
     {
         return Get<YArray>(name);
     }
 
+    /// <summary>
+    /// The root map <paramref name="name"/>, created when it does not exist (Yjs' <c>getMap</c>).
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The root <paramref name="name"/> is of another type.</exception>
     public YMap GetMap(string name = "")
     {
         return Get<YMap>(name);
     }
 
+    /// <summary>
+    /// The root text <paramref name="name"/>, created when it does not exist (Yjs' <c>getText</c>).
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The root <paramref name="name"/> is of another type.</exception>
     public YText GetText(string name = "")
     {
         return Get<YText>(name);

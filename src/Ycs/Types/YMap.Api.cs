@@ -15,11 +15,14 @@ public partial class YMap : IReadOnlyDictionary<string, YValue>
     /// </summary>
     public IDisposable Observe(Action<YMapEvent> handler) => AddObserver(handler);
 
+    /// <summary>Creates an empty map that is not in a document yet; add it to one to share it.</summary>
     public YMap()
     {
         _prelimContent = new Dictionary<string, object?>();
     }
 
+    /// <summary>Creates a map holding <paramref name="entries"/> that is not in a document yet.</summary>
+    /// <exception cref="ArgumentNullException"><paramref name="entries"/> is null.</exception>
     public YMap(IEnumerable<KeyValuePair<string, YValue>> entries)
     {
         ArgumentNullException.ThrowIfNull(entries);
@@ -32,6 +35,7 @@ public partial class YMap : IReadOnlyDictionary<string, YValue>
         _prelimContent = prelimContent;
     }
 
+    /// <summary>The number of keys that have a value.</summary>
     public int Count => _prelimContent?.Count ?? _mapCount;
 
     /// <summary>The value of <paramref name="key"/>; Yjs' <c>set(key, value)</c> sets it.</summary>
@@ -92,6 +96,8 @@ public partial class YMap : IReadOnlyDictionary<string, YValue>
         return MapAtSnapshot(snapshot);
     }
 
+    /// <summary>Whether the map has a value for <paramref name="key"/> (Yjs' <c>has(key)</c>).</summary>
+    /// <exception cref="ArgumentNullException"><paramref name="key"/> is null.</exception>
     public bool ContainsKey(string key)
     {
         ArgumentNullException.ThrowIfNull(key);
@@ -153,14 +159,20 @@ public partial class YMap : IReadOnlyDictionary<string, YValue>
         }
     }
 
+    /// <summary>The keys that have a value (Yjs' <c>keys()</c>), lazily, in no promised order.</summary>
     public IEnumerable<string> Keys => EnumerateEntries().Select(static kvp => kvp.Key);
 
+    /// <summary>
+    /// The values of the keys that have one (Yjs' <c>values()</c>), lazily, in the order of <see cref="Keys"/>.
+    /// </summary>
     public IEnumerable<YValue> Values => EnumerateEntries().Select(static kvp => YValue.FromStored(kvp.Value));
 
     internal override object ToJsonTree() => JsonTree(this);
 
+    /// <summary>A copy that is not in a document: the same entries, with each nested shared type cloned too.</summary>
     public YMap Clone() => (YMap)InternalClone();
 
+    /// <summary>The entries of the map (Yjs' <c>entries()</c>), in no promised order.</summary>
     public IEnumerator<KeyValuePair<string, YValue>> GetEnumerator()
     {
         if (_prelimContent != null)

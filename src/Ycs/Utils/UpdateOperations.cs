@@ -112,6 +112,12 @@ internal static class UpdateOperations
         return updates[0];
     }
 
+    /// <param name="updates">The updates to merge; one is returned as it is.</param>
+    /// <param name="v2">Whether the updates, and the result, are in the v2 format.</param>
+    /// <param name="maxStructs">
+    /// The most structs the result may hold (<see cref="UpdateLimits.MaxStructsPerUpdate"/>).
+    /// </param>
+    /// <param name="maxDepth">How deeply values may be nested (<see cref="UpdateLimits.MaxDepth"/>).</param>
     /// <param name="written">How many structs the result holds; -1 when the single update is returned as it is.</param>
     private static byte[] MergeUpdatesCore(ReadOnlySpan<ReadOnlyMemory<byte>> updates, bool v2, long maxStructs, int maxDepth, out long written)
     {

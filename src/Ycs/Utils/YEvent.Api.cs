@@ -19,6 +19,7 @@ public abstract partial class YEvent
     /// <summary>The type whose observer is running: <see cref="Target"/> or, for a deep observer, one of its ancestors.</summary>
     public YType CurrentTarget { get; internal set; }
 
+    /// <summary>The transaction that made the change; its observers are running.</summary>
     public Transaction Transaction { get; internal set; }
 
     /// <summary>The steps from <see cref="CurrentTarget"/> down to <see cref="Target"/>.</summary>

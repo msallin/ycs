@@ -7,7 +7,10 @@ namespace Ycs;
 /// <summary>Whether a stack item was undone (it came from the undo stack) or redone.</summary>
 public enum UndoOperation
 {
+    /// <summary>The undo stack, or an undo.</summary>
     Undo,
+
+    /// <summary>The redo stack, or a redo.</summary>
     Redo,
 }
 

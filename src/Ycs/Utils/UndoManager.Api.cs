@@ -50,16 +50,21 @@ public sealed partial class UndoManager : IDisposable
         _doc.Destroyed += OnDocDestroyed;
     }
 
+    /// <summary>Fires when a captured change opened a new stack item on the undo or the redo stack.</summary>
     public event EventHandler<UndoStackEventArgs>? StackItemAdded;
 
     /// <summary>Fires when a captured change was merged into the stack item on top of the undo stack.</summary>
     public event EventHandler<UndoStackEventArgs>? StackItemUpdated;
 
+    /// <summary>
+    /// Fires when a stack item was taken off a stack by <see cref="Undo"/> or <see cref="Redo"/> and applied.
+    /// </summary>
     public event EventHandler<UndoStackEventArgs>? StackItemPopped;
 
     /// <summary>Fires inside the transaction of <see cref="Clear"/> when it empties a stack.</summary>
     public event EventHandler<UndoStackClearedEventArgs>? StackCleared;
 
+    /// <summary>The document whose changes this manager tracks.</summary>
     public YDoc Doc => _doc;
 
     /// <summary>
@@ -84,8 +89,10 @@ public sealed partial class UndoManager : IDisposable
     /// </summary>
     public StackItem? CurrentStackItem { get; private set; }
 
+    /// <summary>Whether the undo stack holds a stack item.</summary>
     public bool CanUndo => _undoStack.Count > 0;
 
+    /// <summary>Whether the redo stack holds a stack item.</summary>
     public bool CanRedo => _redoStack.Count > 0;
 
     /// <summary>See <see cref="UndoManagerOptions.IgnoreRemoteMapChanges"/>.</summary>
@@ -102,6 +109,9 @@ public sealed partial class UndoManager : IDisposable
         }
     }
 
+    /// <summary>
+    /// Extends the scope by several types (and the types inside them); ones already in it are skipped.
+    /// </summary>
     public void AddToScope(IEnumerable<YType> types)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
@@ -136,6 +146,7 @@ public sealed partial class UndoManager : IDisposable
         _trackedOrigins.Add(origin);
     }
 
+    /// <summary>Stops capturing the transactions of <paramref name="origin"/>; no-op when it was not tracked.</summary>
     public void RemoveTrackedOrigin(object? origin)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);

@@ -15,8 +15,8 @@
     <Version>0.0.1-dev</Version>
     <PackageId>Ycs</PackageId>
     <Description>A .NET implementation of the Yjs CRDT: shared text, maps, arrays and XML that exchange the same bytes as Yjs. Pure C#, Native AOT and WebAssembly ready.</Description>
-    <Authors>Aleksey Kabanov, Marc Sallin</Authors>
-    <Copyright>Copyright (c) 2020 Yjs</Copyright>
+    <Authors>Marc Sallin</Authors>
+    <Copyright>Copyright (c) 2020 Yjs, 2026 Marc Sallin</Copyright>
     <PackageProjectUrl>https://github.com/msallin/ycs</PackageProjectUrl>
     <RepositoryUrl>https://github.com/msallin/ycs</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
@@ -28,8 +28,6 @@
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <!-- Not every public member has XML docs yet; a broken cref or param name still fails the build. -->
-    <NoWarn>$(NoWarn);CS1591;CS1573;CS0419</NoWarn>
     <EnablePackageValidation>true</EnablePackageValidation>
     <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
   </PropertyGroup>

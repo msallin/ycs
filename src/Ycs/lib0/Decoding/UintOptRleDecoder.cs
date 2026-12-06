@@ -8,6 +8,7 @@ internal struct UintOptRleDecoder
     private ulong _state;
     private ulong _count;
 
+    /// <param name="column">The reader over the column of run-length encoded values.</param>
     /// <param name="max">The largest value the column may hold: 2^32 - 1 for lengths and type refs, 2^53 - 1 for client ids.</param>
     public UintOptRleDecoder(Lib0Reader column, ulong max = uint.MaxValue)
     {

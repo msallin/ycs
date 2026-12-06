@@ -9,6 +9,7 @@ namespace Ycs;
 /// </summary>
 public sealed class YMapEvent : YEvent
 {
+    /// <summary>The keys that were set, changed or deleted by the transaction.</summary>
     public IReadOnlySet<string> KeysChanged { get; }
 
     internal YMapEvent(YMap map, Transaction transaction, ISet<string?> subs)

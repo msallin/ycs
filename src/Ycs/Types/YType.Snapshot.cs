@@ -4,7 +4,8 @@ namespace Ycs;
 /// Snapshot reads, as Yjs 13.6.32's <c>typeMapGetSnapshot</c>, <c>typeMapGetAllSnapshot</c> and
 /// <c>typeListToArraySnapshot</c> (the latter is <c>YArrayBase.ContentAtSnapshot</c>): they only read (no transaction,
 /// no split at the snapshot), so an item that was merged across the snapshot's boundary is seen whole, as in Yjs. Only
-/// <see cref="YText.ToDelta"/> splits (<c>splitSnapshotAffectedStructs</c>, in a transaction).
+/// <see cref="YText.ToDelta(Snapshot?, Snapshot?, Func{YChangeKind, ItemId, YChange}?)"/> splits
+/// (<c>splitSnapshotAffectedStructs</c>, in a transaction).
 /// </summary>
 public abstract partial class YType
 {

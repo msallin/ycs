@@ -145,7 +145,8 @@ internal readonly partial struct ItemRef : IEquatable<ItemRef>
 
     /// <summary>
     /// The slot, for the code that reads several fields of it: valid until the next <see cref="Slab.Allocate"/> (a split,
-    /// <see cref="New"/>), so take it after the last allocation of the method and drop it before the next one.
+    /// <see cref="New(Slab, ItemId, ItemRef, ItemRef, YType, string, IContent)"/>), so take it after the last allocation
+    /// of the method and drop it before the next one.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal ref readonly Slot Peek() => ref Read();

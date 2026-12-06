@@ -14,8 +14,9 @@ public partial class YText
 
     /// <summary>
     /// The characters of the range <paramref name="start"/>, <paramref name="length"/> long, in the index space of
-    /// <see cref="Length"/>, <see cref="Insert"/> and <see cref="Substring"/>, as a sequence of spans, without
-    /// allocating, without a transaction and without changing the document (a read, as <see cref="CopyTo"/> is).
+    /// <see cref="Length"/>, <see cref="Insert(int, string, YAttributes?)"/> and <see cref="Substring"/>, as a sequence
+    /// of spans, without allocating, without a transaction and without changing the document (a read, as
+    /// <see cref="CopyTo"/> is).
     /// An embed or a nested type in the range counts one and yields nothing; formatting yields nothing and counts nothing.
     /// </summary>
     /// <remarks>

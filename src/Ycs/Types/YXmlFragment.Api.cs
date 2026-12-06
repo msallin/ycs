@@ -20,12 +20,14 @@ public partial class YXmlFragment : IReadOnlyList<YType>
     public IDisposable Observe(Action<YXmlEvent> handler) => AddObserver(handler);
 
     // Yjs only enables search markers for Y.Array and Y.Text (and so Y.XmlText).
+    /// <summary>Creates an empty fragment that is not in a document yet; add it to one to share it.</summary>
     public YXmlFragment()
         : base(useSearchMarkers: false)
     {
         _prelimContent = new List<object?>();
     }
 
+    /// <summary>The number of children.</summary>
     public int Count => Length;
 
     internal override int Length => _prelimContent?.Count ?? base.Length;
@@ -54,6 +56,7 @@ public partial class YXmlFragment : IReadOnlyList<YType>
     /// </summary>
     public YType? FirstChild => Count > 0 ? RawAt(0) as YType : null;
 
+    /// <summary>A copy that is not in a document: the same children, cloned too.</summary>
     public YXmlFragment Clone() => (YXmlFragment)InternalClone();
 
     /// <summary>
@@ -208,6 +211,7 @@ public partial class YXmlFragment : IReadOnlyList<YType>
         return Nodes(_prelimContent != null ? _prelimContent.GetRange(start, length) : InternalSlice(start, start + length));
     }
 
+    /// <summary>The children, in order, as an array; one that is not an XML node is left out.</summary>
     public YType[] ToArray()
     {
         return Nodes(EnumerateValues());
@@ -221,6 +225,7 @@ public partial class YXmlFragment : IReadOnlyList<YType>
         return Nodes(raw);
     }
 
+    /// <summary>The children in order; one that is not an XML node is skipped.</summary>
     public IEnumerator<YType> GetEnumerator()
     {
         foreach (var raw in EnumerateValues())

@@ -16,6 +16,7 @@ namespace Ycs;
 /// </summary>
 public sealed class PermanentUserData
 {
+    /// <summary>The document whose users this tracks.</summary>
     public YDoc Doc { get; }
 
     /// <summary>The map in the document that holds the users: each description maps to its client ids and deletions.</summary>
@@ -30,6 +31,13 @@ public sealed class PermanentUserData
     // The writes Yjs runs in a later task, in order; Flush runs them after the current batch.
     private readonly List<Action> _deferred = new List<Action>();
 
+    /// <summary>
+    /// Tracks the users of <paramref name="doc"/> in <paramref name="store"/>
+    /// (Yjs' <c>new PermanentUserData(doc, dbmap)</c>).
+    /// </summary>
+    /// <param name="doc">The document to track.</param>
+    /// <param name="store">The map that holds the users; the document's root map "users" when null.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="doc"/> is null.</exception>
     public PermanentUserData(YDoc doc, YMap? store = null)
     {
         ArgumentNullException.ThrowIfNull(doc);
