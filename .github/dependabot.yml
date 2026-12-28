@@ -1,0 +1,40 @@
+version: 2
+updates:
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: nuget
+    directories:
+      - /
+      - /bench/Ycs.ValueAlloc
+      - /bench/Ycs.Compare/aot/YDotNetAot
+      - /bench/Ycs.Compare/aot/YcsAot
+      - /bench/Ycs.Compare/wasm/YDotNetWasm
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: npm
+    directories:
+      - /bench/server
+      - /interop/blazor
+      - /interop/corpus
+      - /interop/demo
+      - /interop/differential
+      - /interop/js
+      - /interop/markers
+      - /interop/properties
+      - /interop/server
+      - /interop/signalr
+      - /interop/traces
+      - /interop/v14
+      - /interop/yjs-pending
+      - /samples/Ycs.Server/demo
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net11.0": {
+      "Microsoft.NET.ILLink.Tasks": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "gK2aq4XvChj5kvozpPHrkfKkr7zc5Z4xoTrJb4GPZzDEPMlCk0TX632bwY3LsWcX2UVcVRQBBGzsBGC2lq6YhA=="
+      },
+      "Microsoft.NET.Sdk.WebAssembly.Pack": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "FEynzvzaX8UyUAl2Dsgs3v/cAZbCN0//V4sKhVMWxOyqEtTLosVEA1NvVbG4FZI5NB4N6u2Q/nLa179g9XvYog=="
+      },
+      "ycs": {
+        "type": "Project"
+      }
+    },
+    "net11.0/browser-wasm": {}
+  }
+}
