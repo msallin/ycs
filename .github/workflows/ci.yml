@@ -16,6 +16,9 @@ jobs:
         with:
           global-json-file: global.json
 
+      - name: Restore workload set
+        run: dotnet workload restore Ycs.slnx
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -117,6 +120,9 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+
+      - name: Restore workload set
+        run: dotnet workload restore Ycs.slnx
 
       - uses: actions/setup-node@v7
         with:
