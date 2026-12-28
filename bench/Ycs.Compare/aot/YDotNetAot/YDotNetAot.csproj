@@ -10,8 +10,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="YDotNet" Version="[0.7.0]" />
-    <PackageReference Include="YDotNet.Native" Version="[0.7.0]" />
+    <PackageReference Include="YDotNet" />
+    <PackageReference Include="YDotNet.Native" />
   </ItemGroup>
 
 </Project>

@@ -28,8 +28,8 @@
 
   <ItemGroup>
     <!-- Exact versions. YDotNet.Native pulls the Linux, macOS and Windows native packages. -->
-    <PackageReference Include="YDotNet" Version="[0.7.0]" />
-    <PackageReference Include="YDotNet.Native" Version="[0.7.0]" />
+    <PackageReference Include="YDotNet" />
+    <PackageReference Include="YDotNet.Native" />
   </ItemGroup>
 
 </Project>

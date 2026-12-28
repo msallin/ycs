@@ -16,12 +16,18 @@ jobs:
         with:
           global-json-file: global.json
 
+      - name: Restore workload set
+        run: dotnet workload restore Ycs.slnx
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
 
+      - name: Restore locked dependencies
+        run: dotnet restore Ycs.slnx --locked-mode
+
       - name: Build
-        run: dotnet build Ycs.slnx -c Release
+        run: dotnet build Ycs.slnx -c Release --no-restore
 
       - name: Format (whitespace)
         run: dotnet format whitespace Ycs.slnx --verify-no-changes
@@ -114,6 +120,9 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+
+      - name: Restore workload set
+        run: dotnet workload restore Ycs.slnx
 
       - uses: actions/setup-node@v7
         with:

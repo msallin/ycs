@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net11.0": {
+      "Microsoft.NET.ILLink.Tasks": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "gK2aq4XvChj5kvozpPHrkfKkr7zc5Z4xoTrJb4GPZzDEPMlCk0TX632bwY3LsWcX2UVcVRQBBGzsBGC2lq6YhA=="
+      },
+      "Microsoft.NET.Sdk.WebAssembly.Pack": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "fvNAQsY36JwF/UNNkcPw+jEbcfHCNVkqKlgL7PBlolyXa+rSODtI5bQ4QLl3jr3QyRIAC6bIXGpXghH35+jI0w=="
+      },
+      "YDotNet": {
+        "type": "Direct",
+        "requested": "[0.7.0, 0.7.0]",
+        "resolved": "0.7.0",
+        "contentHash": "VDZCVsN32CS+PxcukGDuG7bKGsUxPkvxYbEfudSylX3FYYXrmbS2NNgwCk0+LDxOOxGIWogsDzBBc7uDudSa1A=="
+      },
+      "YDotNet.Native": {
+        "type": "Direct",
+        "requested": "[0.7.0, 0.7.0]",
+        "resolved": "0.7.0",
+        "contentHash": "yfmZcaHu1CMrsrUOy9zCHeRggmUdfGdtkqRMto/7AicGXEVFr4pWDMX/VFCMhTuoKrhXvIX3Ec1+V0/5DVClbQ==",
+        "dependencies": {
+          "YDotNet.Native.Linux": "0.7.0",
+          "YDotNet.Native.MacOS": "0.7.0",
+          "YDotNet.Native.Win32": "0.7.0"
+        }
+      },
+      "YDotNet.Native.Linux": {
+        "type": "Transitive",
+        "resolved": "0.7.0",
+        "contentHash": "LKFlpUrmgj/9K/5YjEy7OLbiSrWkZxWciThPHQ2MVijFGSSVDWiElr6ZcNgok0a2LYskPc32j/8xKJbeorSWkQ=="
+      },
+      "YDotNet.Native.MacOS": {
+        "type": "Transitive",
+        "resolved": "0.7.0",
+        "contentHash": "GjQaShlPst2V0M1ZIsJJBhldts8NCa7HRRnqEXEeXiYzpHlrVVAey/TVCT0iDV9dyWHJoGLWBox5lEFfWSKtFw=="
+      },
+      "YDotNet.Native.Win32": {
+        "type": "Transitive",
+        "resolved": "0.7.0",
+        "contentHash": "hw8f8qs57+MTK4BemOvegQF6EKdIhPmd6pQmA5DXlFm4xwwgT1HPxcaGrnlSoq+4k4+jDFZXerSOl1kqZjJs8A=="
+      }
+    },
+    "net11.0/browser-wasm": {
+      "YDotNet.Native.Linux": {
+        "type": "Transitive",
+        "resolved": "0.7.0",
+        "contentHash": "LKFlpUrmgj/9K/5YjEy7OLbiSrWkZxWciThPHQ2MVijFGSSVDWiElr6ZcNgok0a2LYskPc32j/8xKJbeorSWkQ=="
+      },
+      "YDotNet.Native.MacOS": {
+        "type": "Transitive",
+        "resolved": "0.7.0",
+        "contentHash": "GjQaShlPst2V0M1ZIsJJBhldts8NCa7HRRnqEXEeXiYzpHlrVVAey/TVCT0iDV9dyWHJoGLWBox5lEFfWSKtFw=="
+      },
+      "YDotNet.Native.Win32": {
+        "type": "Transitive",
+        "resolved": "0.7.0",
+        "contentHash": "hw8f8qs57+MTK4BemOvegQF6EKdIhPmd6pQmA5DXlFm4xwwgT1HPxcaGrnlSoq+4k4+jDFZXerSOl1kqZjJs8A=="
+      }
+    }
+  }
+}

@@ -63,6 +63,10 @@ For contributors:
 
 ## Build and test
 
+The .NET SDK version in `global.json` is required exactly. Run `dotnet workload restore Ycs.slnx`
+to install its pinned workload set. NuGet versions are managed in `Directory.Packages.props`;
+commit updated `packages.lock.json` files when changing dependencies.
+
 ```bash
 dotnet build Ycs.slnx
 dotnet test tests/Ycs.Tests -c Release       # the main suite; no Node needed
